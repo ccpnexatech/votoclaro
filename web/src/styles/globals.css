@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Resets e base acessível ────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    /* Fonte mínima WCAG: 16px */
+    font-size: 16px;
+
+    /* Variáveis de cor — permite suporte a modo escuro sem JS */
+    --color-bg:       #F9FAFB;
+    --color-fg:       #111827;
+    --color-brand:    #1A9966;
+    --color-brand-dk: #0E5038;
+    --color-border:   #E5E7EB;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg:     #111827;
+      --color-fg:     #F9FAFB;
+      --color-brand:  #2DBD80;
+      --color-border: #374151;
+    }
+  }
+
+  /* Evitar scroll horizontal em mobile */
+  html, body {
+    @apply overflow-x-hidden;
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  /* Foco visível para navegação por teclado (WCAG 2.4.7) */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2;
+    outline-color: var(--color-brand);
+  }
+
+  /* Links com contraste adequado */
+  a {
+    color: var(--color-brand-dk);
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: var(--color-brand);
+  }
+}
+
+/* ─── Componentes reutilizáveis ──────────────────────────────────────────────── */
+
+@layer components {
+  /* Botão primário — área de toque mínima 48x48px (WCAG 2.5.5) */
+  .btn-primary {
+    @apply inline-flex items-center justify-center
+           min-h-[3rem] min-w-[3rem] px-6 py-3
+           rounded-lg font-semibold text-base
+           bg-brand text-white
+           transition-colors duration-150
+           focus-visible:outline-2 focus-visible:outline-offset-2;
+    background-color: var(--color-brand);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-brand-dk);
+  }
+
+  /* Botão secundário (outline) */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center
+           min-h-[3rem] min-w-[3rem] px-6 py-3
+           rounded-lg font-semibold text-base
+           border-2 transition-colors duration-150;
+    border-color: var(--color-brand);
+    color: var(--color-brand-dk);
+  }
+
+  /* Badge de tipo de fonte */
+  .badge-oficial {
+    @apply inline-block px-2 py-0.5 rounded text-xs font-medium
+           bg-green-100 text-green-800;
+  }
+
+  .badge-independente {
+    @apply inline-block px-2 py-0.5 rounded text-xs font-medium
+           bg-blue-100 text-blue-800;
+  }
+
+  .badge-jornalismo {
+    @apply inline-block px-2 py-0.5 rounded text-xs font-medium
+           bg-purple-100 text-purple-800;
+  }
+
+  /* Card de fonte */
+  .card-fonte {
+    @apply block w-full rounded-xl border p-4
+           transition-shadow duration-150
+           hover:shadow-md;
+    border-color: var(--color-border);
+    background-color: var(--color-bg);
+  }
+}

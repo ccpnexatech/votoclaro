@@ -1,0 +1,84 @@
+# ─── Node / Next.js ───────────────────────────────────────────────────────────
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# env files — NUNCA commitar credenciais
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# cache
+.npm
+.eslintcache
+.turbo
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Vercel
+.vercel
+
+# ─── Python / Agent ───────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# virtualenv
+agent/venv/
+agent/.venv/
+agent/env/
+.venv/
+venv/
+ENV/
+
+# pip
+pip-log.txt
+pip-delete-this-directory.txt
+
+# pytest
+.pytest_cache/
+agent/.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# mypy / pyright
+.mypy_cache/
+.pyright/
+pyrightconfig.json.bak
+
+# relatórios gerados pelo agente — não commitar, apenas revisar localmente
+agent/reports/*.json
+agent/reports/*.html
+!agent/reports/.gitkeep
+
+# ─── Sistema operacional ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ─── IDEs ─────────────────────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.iml
+
+# ─── Segurança: arquivos de credenciais ───────────────────────────────────────
+*.pem
+*.key
+*.crt
+service_account*.json
+credentials*.json
+secrets*.json
